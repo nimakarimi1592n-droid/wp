@@ -1,4 +1,4 @@
-const CACHE_NAME = "nima-browser-shell-v4";
+const CACHE_NAME = "nima-browser-shell-v5";
 
 const APP_SHELL = [
     "./",
@@ -9,9 +9,8 @@ const APP_SHELL = [
 
 self.addEventListener("install", event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(APP_SHELL);
-        })
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(APP_SHELL))
     );
 });
 
@@ -20,7 +19,7 @@ self.addEventListener("activate", event => {
         caches.keys().then(keys => {
             return Promise.all(
                 keys
-                    .filter(key => key !== CACHE_NAME)
+                    .filter(key => key.startsWith("nima-browser-shell-") && key !== CACHE_NAME)
                     .map(key => caches.delete(key))
             );
         }).then(() => self.clients.claim())
@@ -39,7 +38,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(
         fetch(request)
             .then(response => {
-                if (response && response.ok) {
+                if (response.ok) {
                     const copy = response.clone();
 
                     caches.open(CACHE_NAME).then(cache => {
@@ -55,19 +54,18 @@ self.addEventListener("fetch", event => {
                 if (cached) return cached;
 
                 if (request.mode === "navigate") {
-                    return caches.match("./index.html");
+                    return await caches.match("./index.html");
                 }
 
                 return new Response("Offline", {
-                    status: 503,
-                    statusText: "Offline"
+                    status: 503
                 });
             })
     );
 });
 
 self.addEventListener("message", event => {
-    if (event.data && event.data.action === "SKIP_WAITING") {
+    if (event.data?.action === "SKIP_WAITING") {
         self.skipWaiting();
     }
 });
