@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="NIMA BROWSER - مرورگر مینیمال">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>NIMA BROWSER</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b10;--panel:#121722;--line:#252d3b;--muted:#9aa6b8;--text:#f4f7fb;--accent:#ff3434}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#202638 0%,var(--bg) 58%);color:var(--text);font-family:Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}
+    main{width:min(100%,460px);text-align:center}
+    .mark{width:82px;height:82px;margin:0 auto 18px;border-radius:26px;background:#ff3434;display:grid;place-items:center;box-shadow:0 12px 40px #ff343433}
+    .mark svg{width:43px;height:43px}
+    h1{font-size:25px;letter-spacing:1.5px;margin:0}
+    .sub{color:var(--muted);font-size:13px;margin:9px 0 30px}
+    .card{background:#121722dd;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 18px 60px #0005}
+    .yt{width:100%;height:54px;border:0;border-radius:15px;background:#ff3434;color:white;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer}
+    .yt svg{width:25px;height:25px;fill:white}
+    .divider{display:flex;align-items:center;gap:12px;color:#778397;font-size:12px;margin:20px 0}
+    .divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+    label{display:block;text-align:right;font-size:13px;color:#c5ceda;margin:0 2px 9px}
+    .row{display:flex;gap:8px;direction:ltr}
+    input{min-width:0;flex:1;background:#090e17;border:1px solid #30394a;border-radius:13px;color:white;padding:0 13px;height:49px;font-size:14px;outline:none}
+    input:focus{border-color:#ff5555}
+    .go{width:58px;border:0;border-radius:13px;background:#283246;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+    .hint{font-size:11px;line-height:1.9;color:#8995a8;margin:14px 2px 0}
+    footer{font-size:11px;color:#657185;margin-top:22px}
+    .updatebar{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);background:#151c29;border:1px solid #30394a;border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px #0007;font-size:11px;color:#c5ceda}
+    .updatebar button{border:0;border-radius:9px;padding:8px 10px;background:#303d53;color:#fff;font-size:11px;white-space:nowrap;cursor:pointer}
+    .updatebar button.primary{background:#ff3434}
+    #updateStatus{max-width:155px;line-height:1.5;text-align:right}
+    button:active{transform:scale(.98)}
+    @media(min-width:700px){.updatebar{left:18px;bottom:18px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path fill="white" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+  </div>
+  <h1>NIMA BROWSER</h1>
+  <p class="sub">یک ورودی ساده برای وب</p>
+  <section class="card">
+    <button class="yt" id="youtube">
+      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+      ورود به YouTube
+    </button>
+    <div class="divider">یا آدرس دلخواه</div>
+    <form id="urlForm">
+      <label for="address">آدرس سایت</label>
+      <div class="row">
+        <input id="address" type="text" inputmode="url" autocomplete="url" placeholder="example.com" dir="ltr">
+        <button class="go" type="submit">برو</button>
+      </div>
+    </form>
+    <p class="hint">صفحه اصلی برنامه پس از اولین بارگذاری ذخیره می‌شود و در حالت آفلاین هم باز می‌شود. دسترسی به سایت‌های دیگر به اینترنت نیاز دارد.</p>
+  </section>
+  <footer>NIMA BROWSER · PWA</footer>
+</main>
+
+<div class="updatebar" role="status" aria-live="polite">
+  <span id="updateStatus">بررسی خودکار آپدیت فعال است</span>
+  <button id="checkUpdate" type="button">چک آپدیت</button>
+  <button id="applyUpdate" class="primary" type="button" hidden>نصب آپدیت</button>
+</div>
+
+<script>
+  const openSite = value => {
+    let url = value.trim();
+    if (!url) return;
+    if (!/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(url)) url = "https://" + url;
+    try {
+      const parsed = new URL(url);
+      if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
+      window.open(parsed.href, "_blank", "noopener,noreferrer");
+    } catch {
+      const input = document.getElementById("address");
+      input.setCustomValidity("آدرس معتبر نیست؛ یک آدرس مثل example.com وارد کن.");
+      input.reportValidity();
+      input.addEventListener("input", () => input.setCustomValidity(""), {once:true});
+    }
+  };
+
+  document.getElementById("youtube").addEventListener("click", () => openSite("https://www.youtube.com"));
+  document.getElementById("urlForm").addEventListener("submit", e => {
+    e.preventDefault();
+    openSite(document.getElementById("address").value);
+  });
+
+  const statusEl = document.getElementById("updateStatus");
+  const checkBtn = document.getElementById("checkUpdate");
+  const applyBtn = document.getElementById("applyUpdate");
+  let waitingWorker = null;
+  let registration = null;
+
+  function setStatus(message) { statusEl.textContent = message; }
+
+  async function checkForUpdate(manual = false) {
+    if (!("serviceWorker" in navigator)) {
+      setStatus("این مرورگر آپدیت PWA را پشتیبانی نمی‌کند");
+      return;
+    }
+    if (!navigator.onLine) {
+      setStatus("آفلاین هستی؛ نتوانستم آپدیت را بررسی کنم");
+      return;
+    }
+    try {
+      registration = registration || await navigator.serviceWorker.getRegistration("./");
+      if (!registration) {
+        setStatus("برنامه هنوز روی HTTPS نصب/میزبانی نشده");
+        return;
+      }
+      setStatus("در حال بررسی آپدیت…");
+      await registration.update();
+      if (registration.waiting) {
+        waitingWorker = registration.waiting;
+        applyBtn.hidden = false;
+        setStatus("آپدیت جدید آماده است");
+      } else {
+        setStatus("نسخه فعلی به‌روز است");
+      }
+    } catch (error) {
+      setStatus("نتوانستم آپدیت را بررسی کنم؛ بعداً دوباره تلاش کن");
+    }
+  }
+
+  applyBtn.addEventListener("click", () => {
+    if (waitingWorker) {
+      setStatus("در حال نصب آپدیت…");
+      waitingWorker.postMessage({type:"SKIP_WAITING"});
+    }
+  });
+  checkBtn.addEventListener("click", () => checkForUpdate(true));
+
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", async () => {
+      try {
+        registration = await navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"});
+        registration.addEventListener("updatefound", () => {
+          const worker = registration.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", () => {
+            if (worker.state === "installed" && navigator.serviceWorker.controller) {
+              waitingWorker = worker;
+              applyBtn.hidden = false;
+              setStatus("آپدیت جدید آماده است");
+            }
+          });
+        });
+        if (registration.waiting) {
+          waitingWorker = registration.waiting;
+          applyBtn.hidden = false;
+          setStatus("آپدیت جدید آماده است");
+        } else {
+          checkForUpdate(false);
+        }
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          window.location.reload();
+        });
+        setInterval(() => checkForUpdate(false), 6 * 60 * 60 * 1000);
+      } catch {
+        setStatus("ذخیره آفلاین فعال نشد؛ اتصال امن HTTPS لازم است");
+      }
+    });
+  } else {
+    setStatus("برای ذخیره آفلاین باید برنامه روی HTTPS باشد");
+  }
+</script>
+</body>
+  </html>
